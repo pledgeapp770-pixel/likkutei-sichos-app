@@ -358,7 +358,10 @@ html.dark #authMsg{color:#FFB4AB}
 #authLoading .hint{text-align:center!important;font-family:var(--hm-display);font-size:1.1rem;color:var(--hm-gold)}
 
 /* profile: progress first, greeting+ring centred and straight */
-#page-profile{display:flex;flex-direction:column}
+#page-profile.active{display:flex;flex-direction:column}
+.page:not(.active){display:none!important}
+#bottomNav{z-index:55;pointer-events:auto}
+#bottomNav button{pointer-events:auto;touch-action:manipulation}
 #page-profile>.card:nth-child(2){order:-1;text-align:center;padding:22px 0 18px}
 #greeting{text-align:center!important;font-size:1.8rem!important;margin:0 0 6px!important}
 .main-pie{width:176px;height:176px;margin:8px auto 8px}
