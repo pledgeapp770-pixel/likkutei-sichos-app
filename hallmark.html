@@ -240,14 +240,10 @@ input{background:transparent;border:1px solid var(--hm-ink2);border-radius:var(-
 input::placeholder{color:var(--hm-ink2)}
 #page-profile button{border-radius:var(--hm-radius)}
 .themes button{border-radius:var(--hm-radius);min-height:52px}
-.themes button[data-theme=navy]{background:#123C8C!important}
-.themes button[data-theme=cream]{background:#8A6414!important}
-.themes button[data-theme=dark]{background:#171310!important}
-.themes button[data-theme=emerald]{background:#0B5C46!important}
-.themes button[data-theme=bordeaux]{background:#7A1E33!important}
 #avatarFallback{background:var(--hm-leather)!important;color:#E9D9A8!important;border-radius:var(--hm-radius)!important}
 #userAvatar{border-radius:var(--hm-radius)!important;border-color:var(--hm-gold)!important}
-#logoutBtn{margin-top:18px}
+#logoutBtn{margin-top:18px;display:flex;align-items:center;justify-content:center;gap:8px;background:#FDECEA!important;color:#B3261E!important;border:1px solid #F5C6C2!important;font-weight:700}
+html.dark #logoutBtn{background:#3A1D1B!important;color:#FFB4AB!important;border-color:#7A3530!important}
 
 /* currently learning: contents lines */
 .cur-row{border:0;border-bottom:1px dotted var(--hm-ink2);border-radius:0;padding:10px 0;margin-top:0}
@@ -356,14 +352,8 @@ nav button.active{color:var(--hm-ink);font-weight:800;border-top-color:var(--hm-
 <a id="sheetLink" target="_blank" rel="noopener" hidden><button class="ghost">פתח את הקובץ שלי</button></a><div style="height:8px"></div>
 <button class="ghost" id="recreateSheetBtn" hidden>צור את הגיליון מחדש</button><div style="height:8px"></div>
 <button class="ghost" id="deleteSheetBtn" hidden style="color:#B3261E">מחק את הגיליון</button></div>
-<div class="card"><h3>ערכת נושא</h3><div class="themes">
-<button data-theme="navy" style="background:linear-gradient(135deg,#123C8C,#0B2A66)">כחול לילה וזהב</button>
-<button data-theme="cream" style="background:linear-gradient(135deg,#C9A227,#8A6414)">שמנת וזהב</button>
-<button data-theme="dark" style="background:linear-gradient(135deg,#222,#000)">כהה פרימיום</button>
-<button data-theme="emerald" style="background:linear-gradient(135deg,#0B5C46,#063B2E)">ירוק עמוק</button>
-<button data-theme="bordeaux" style="background:linear-gradient(135deg,#7A1E33,#4A0E1C)">בורדו וזהב</button>
-</div><button type="button" class="ghost" id="a11yShowBtn" hidden style="margin-top:10px">הצג כפתור נגישות</button></div>
-<button class="ghost" id="logoutBtn">יציאה</button>
+<button type="button" class="ghost" id="a11yShowBtn" hidden style="margin-top:10px">הצג כפתור נגישות</button>
+<button class="ghost" id="logoutBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg><span>יציאה</span></button>
 </section>
 
 <section class="page" id="page-board">
@@ -410,7 +400,7 @@ nav button.active{color:var(--hm-ink);font-weight:800;border-top-color:var(--hm-
 <label class="checkrow"><input type="checkbox" id="a11ySpacing">מרווחי טקסט נוחים לקריאה</label>
 <label class="checkrow"><input type="checkbox" id="a11yTargets">כפתורים ושדות גדולים</label>
 <label class="checkrow"><input type="checkbox" id="a11yHideFab">הסתר כפתור נגישות</label>
-<p class="hint" style="text-align:right;margin:6px 4px 0">אפשר להחזיר את הכפתור מהפרופיל, בכרטיס ערכת הנושא.</p>
+<p class="hint" style="text-align:right;margin:6px 4px 0">אפשר להחזיר את הכפתור מהפרופיל.</p>
 <div class="a11y-btnrow"><button type="button" class="ghost" id="a11yReset">איפוס הגדרות נגישות</button><button type="button" class="primary" id="a11yDone" style="width:auto">סגירה</button></div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -476,7 +466,6 @@ function storeKey(){return 'ls-'+(user?user.id:'guest')}
 function saveLocal(){localStorage.setItem(storeKey(),JSON.stringify({checked:[...checked],sheetId,sheetV2,currentVols:[...currentVols],pendingWrites,a11y,theme:document.documentElement.dataset.preset||'navy',dark:document.documentElement.classList.contains('dark')}))}
 function loadLocal(){try{const d=JSON.parse(localStorage.getItem(storeKey())||'{}');checked=new Set(d.checked||[]);sheetId=d.sheetId||null;sheetV2=!!d.sheetV2;currentVols=new Set(Array.isArray(d.currentVols)?d.currentVols:[]);pendingWrites=(d.pendingWrites&&typeof d.pendingWrites==='object'&&!Array.isArray(d.pendingWrites))?d.pendingWrites:{};if(d.a11y){a11y={...A11Y_DEFAULT,...d.a11y};applyA11y()}applyTheme(d.theme||'navy',d.dark)}catch(e){}}
 function applyTheme(t,dark){document.documentElement.dataset.preset=t==='dark'?'navy':t;document.documentElement.classList.toggle('dark',t==='dark'||!!dark)}
-document.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>{applyTheme(b.dataset.theme);saveLocal();toast('ערכת הנושא שונתה ל'+b.textContent.trim())});
 document.querySelectorAll('#bottomNav button').forEach(b=>b.onclick=()=>{window.scrollTo({top:0,behavior:'smooth'});
  document.querySelectorAll('#bottomNav button').forEach(x=>x.classList.toggle('active',x===b));
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+b.dataset.page));
