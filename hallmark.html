@@ -372,8 +372,13 @@ html.dark #authMsg{color:#FFB4AB}
 #identityCard #userAvatar,#identityCard #avatarFallback{width:48px!important;height:48px!important;flex:none}
 #userName{font-family:var(--hm-display);font-weight:400;font-size:1.08rem;line-height:1.3}
 #userEmail{font-size:.86rem}
-#identityCard label{margin-top:16px!important}
-#saveNameBtn{margin-top:2px}
+.name-row{display:flex;align-items:center;gap:6px}
+#editNameBtn{width:32px;height:32px;min-height:32px;padding:0;border:none;background:none;color:var(--hm-gold,#8A6414);display:grid;place-items:center;cursor:pointer;border-radius:8px}
+#editNameBtn:hover{background:rgba(138,100,20,.1)}
+.name-edit{display:flex;align-items:center;gap:6px}
+.name-edit input{flex:1;min-width:0;height:36px;padding:0 8px;font:inherit;font-size:1rem;border:none;border-bottom:2px solid var(--hm-gold,#8A6414);background:none;color:inherit;outline:none}
+.name-edit button{width:34px;height:34px;min-height:34px;padding:0;border:none;background:none;cursor:pointer;display:grid;place-items:center;border-radius:8px;font-size:1.05rem}
+#saveNameBtn{color:#1E7A34}#cancelNameBtn{color:#B3261E}
 .cur-head{align-items:center;margin-bottom:4px}
 .cur-head h3{margin:0}
 #currentCard .cur-add{min-height:40px;padding:8px 14px}
@@ -473,9 +478,7 @@ nav button svg{width:22px;height:22px}
 <div class="card" id="identityCard"><div style="display:flex;align-items:center;gap:12px">
 <img id="userAvatar" alt="" hidden style="width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)">
 <div id="avatarFallback" style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#F5E7BC;display:grid;place-items:center;font-size:1.4rem;font-weight:800;flex:none">?</div>
-<div style="min-width:0"><div id="userName" style="font-weight:800;font-size:1.1rem"></div><div class="meta" id="userEmail" style="direction:ltr;text-align:right;overflow:hidden;text-overflow:ellipsis"></div></div></div>
-<label style="display:block;margin-top:12px">השם שלך<input id="displayName" placeholder="כתוב את שמך"></label>
-<button class="ghost" id="saveNameBtn">שמור שם</button></div>
+<div style="min-width:0;flex:1"><div class="name-row" id="nameRow"><div id="userName" style="font-weight:800;font-size:1.1rem"></div><button id="editNameBtn" type="button" aria-label="שינוי שם" title="שינוי שם"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button></div><div class="name-edit" id="nameEdit" hidden><input id="displayName" placeholder="כתוב את שמך" aria-label="השם שלך"><button id="saveNameBtn" type="button" aria-label="שמור שם" title="שמור">✓</button><button id="cancelNameBtn" type="button" aria-label="ביטול" title="ביטול">✕</button></div><div class="meta" id="userEmail" style="direction:ltr;text-align:right;overflow:hidden;text-overflow:ellipsis"></div></div></div></div>
 <div class="card"><h2 id="greeting" style="text-align:center;margin:4px">שלום</h2>
 <div class="pie main-pie" id="mainPie" role="img" aria-label="0.0%"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-track" cx="60" cy="60" r="52" fill="none" stroke-width="11"/><circle class="ring-fill" id="mainRingFill" cx="60" cy="60" r="52" fill="none" stroke-width="11" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="326.73" stroke-dashoffset="326.73"/></svg><span id="pct">0.0%</span></div>
 <p class="hint" id="counts"></p></div>
@@ -898,12 +901,15 @@ function renderIdentity(){
  const name=md.ls_display_name||md.full_name||md.name||'';
  $('userName').textContent=name||'משתמש';
  $('userEmail').textContent=user.email||'';
- $('displayName').value=name;
+ $('displayName').value=name;$('nameEdit').hidden=true;$('nameRow').hidden=false;
  const av=md.avatar_url||md.picture||'';
  if(av){$('userAvatar').src=av;$('userAvatar').hidden=false;$('avatarFallback').hidden=true}
  else{$('userAvatar').hidden=true;$('avatarFallback').hidden=false;$('avatarFallback').textContent=(name||user.email||'?').trim().charAt(0).toUpperCase()}
  $('greeting').textContent='שלום'+(name?' '+name.split(' ')[0]:'');
 }
+$('editNameBtn').onclick=()=>{$('nameRow').hidden=true;$('nameEdit').hidden=false;$('displayName').focus();$('displayName').select()};
+$('cancelNameBtn').onclick=()=>renderIdentity();
+$('displayName').addEventListener('keydown',e=>{if(e.key==='Enter')$('saveNameBtn').click();if(e.key==='Escape')renderIdentity()});
 $('saveNameBtn').onclick=async()=>{
  const name=$('displayName').value.trim();if(!name){toast('כתוב שם קודם','err');return}
  try{const{data,error}=await sb.auth.updateUser({data:{full_name:name,ls_display_name:name}});if(error)throw error;if(data&&data.user)user=data.user;renderIdentity();toast('✓ השם נשמר: '+name)}
