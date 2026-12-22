@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>לוח לימוד לקוטי שיחות — Hallmark</title>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F7F1E3;--surface:#FFFDF7;--ink:#16233F;--dim:#5B6B8C;--brand:#123C8C;--brand2:#0B2A66;--gold:#C9A227;--line:#E4D9BE}
 html.dark{--bg:#0D1526;--surface:#16223C;--ink:#F2EAD2;--dim:#A9B6D3;--line:#2A3A5F}
@@ -9,13 +9,13 @@ html[data-preset=emerald]{--brand:#0B5C46;--brand2:#063B2E}
 html[data-preset=bordeaux]{--brand:#7A1E33;--brand2:#4A0E1C;--gold:#D4AF37}
 html[data-preset=cream]{--brand:#8A6414;--brand2:#5C430C}
 *{box-sizing:border-box}body{margin:0;font-family:Assistant,sans-serif;background:var(--bg);color:var(--ink)}
-h1,h2,h3{font-family:'Frank Ruhl Libre',serif}
+h1,h2,h3{font-family:'Secular One',sans-serif}
 header{position:sticky;top:0;background:var(--surface);border-bottom:2px solid var(--gold);padding:12px 16px;text-align:center;z-index:5}
-header .t{font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:1.25rem}
+header .t{font-family:'Secular One',sans-serif;font-weight:900;font-size:1.25rem}
 .wrap{max-width:720px;margin:0 auto;padding:16px 14px 110px}
 .page{display:none}.page.active{display:block}
 .card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:20px;padding:18px;margin-bottom:14px}
-.big{font-size:2.6rem;font-weight:900;font-family:'Frank Ruhl Libre',serif;text-align:center}
+.big{font-size:2.35rem;font-weight:400;letter-spacing:0;font-family:'Secular One',sans-serif;text-align:center}
 .bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--gold));transition:width .4s}
 button{font-family:Assistant,sans-serif;border:0;border-radius:14px;padding:13px 18px;font-weight:700;font-size:1rem;cursor:pointer}
 .primary{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;width:100%}
@@ -36,7 +36,7 @@ nav button.active{color:var(--brand);font-weight:800}
 .item.done .check{background:var(--gold)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}
 .cell{background:linear-gradient(160deg,var(--brand),var(--brand2));color:#F5E7BC;border-radius:12px;padding:14px 8px;text-align:center;cursor:pointer}
-.cell b{font-family:'Frank Ruhl Libre',serif;display:block}
+.cell b{font-family:'Secular One',sans-serif;display:block}
 .themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px}
 .themes button{color:#fff;min-height:64px}
 .auth{max-width:420px;margin:30px auto}
@@ -49,7 +49,7 @@ nav button.active{color:var(--brand);font-weight:800}
 @media(prefers-reduced-motion:reduce){.toast{animation:none;transition:none}}
 
 .shelf-wrap{background:linear-gradient(180deg,#3B2A1A,#241708);border-radius:20px;padding:18px 6px 10px;margin-bottom:14px;box-shadow:inset 0 0 40px rgba(0,0,0,.55)}
-.shelf-title{color:#F5E7BC;text-align:center;font-family:'Frank Ruhl Libre',serif;font-weight:900;margin:0 0 6px;font-size:1.1rem}
+.shelf-title{color:#F5E7BC;text-align:center;font-family:'Secular One',sans-serif;font-weight:900;margin:0 0 6px;font-size:1.1rem}
 .shelf{display:flex;align-items:flex-end;gap:3px;overflow-x:auto;padding:26px 14px 0;scrollbar-width:none;cursor:grab;touch-action:pan-x pan-y}
 .shelf::-webkit-scrollbar{display:none}
 .shelf:active{cursor:grabbing}
@@ -64,9 +64,9 @@ nav button.active{color:var(--brand);font-weight:800}
 .book .prog{color:color-mix(in srgb,#E3C565 calc(var(--p,0)*1%),#C9C9C9)}
 .book .spine{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:9px 3px 7px}
 .book .band{width:100%;height:5px;flex:none;border-top:2px solid #C9A227;border-bottom:1px solid rgba(227,197,101,.75);opacity:.95}
-.book .stitle{font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:.86rem;line-height:1.25;color:#E9D9A8;text-shadow:0 1px 2px #000;margin:9px 0 8px}
-.book .sletter{font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:1.12rem;line-height:1;color:#E3C565;text-shadow:0 1px 2px #000;margin:10px 0}
-.book .ssub{font-family:'Frank Ruhl Libre',serif;font-size:.58rem;line-height:1.35;color:#D8C27A;margin:8px 0;min-height:34px;display:flex;align-items:center;justify-content:center}
+.book .stitle{font-family:'Secular One',sans-serif;font-weight:400;font-size:.8rem;letter-spacing:0;line-height:1.25;color:#E9D9A8;text-shadow:0 1px 2px #000;margin:9px 0 8px}
+.book .sletter{font-family:'Secular One',sans-serif;font-weight:400;font-size:1.05rem;letter-spacing:0;line-height:1;color:#E3C565;text-shadow:0 1px 2px #000;margin:10px 0}
+.book .ssub{font-family:'Secular One',sans-serif;font-weight:400;font-size:.56rem;letter-spacing:0;line-height:1.35;color:#D8C27A;margin:8px 0;min-height:34px;display:flex;align-items:center;justify-content:center}
 .book .prog{font-size:.58rem;font-weight:800;color:#E3C565;line-height:1;margin:2px 0 6px}
 .book .spacer{flex:1}
 .shelf-board{height:14px;margin:0 4px;background:linear-gradient(180deg,#8A5A2B,#5C3A17);border-radius:3px;box-shadow:0 8px 14px rgba(0,0,0,.55)}
@@ -161,7 +161,7 @@ html.a11y-nomotion *,html.a11y-nomotion *::before,html.a11y-nomotion *::after{an
 .pie .ring-track{stroke:var(--line)}
 .pie .ring-fill{stroke:var(--brand);transition:stroke-dashoffset .7s cubic-bezier(.22,1,.36,1)}
 html.dark .pie .ring-fill{stroke:var(--gold)}
-.pie>span{position:relative;z-index:1;font-family:'Frank Ruhl Libre',serif;font-weight:900;color:var(--ink);line-height:1}
+.pie>span{position:relative;z-index:1;font-family:'Secular One',sans-serif;font-weight:400;letter-spacing:0;color:var(--ink);line-height:1}
 .main-pie{width:118px;height:118px;margin:2px auto 4px}
 .main-pie>span{font-size:1.75rem}
 .pie-sm{width:46px;height:46px;margin:0}
@@ -181,7 +181,7 @@ html.dark .pie .ring-fill{stroke:var(--gold)}
 :root{
  --hm-paper:#FBF7EC;--hm-paper2:#F3EBD8;--hm-ink:#211A10;--hm-ink2:#5C5142;--hm-rule:#D8C9A3;
  --hm-gold:#A9821B;--hm-gold-bright:#C9A227;--hm-signal:var(--brand);--hm-leather:#171310;
- --hm-display:'Frank Ruhl Libre',serif;--hm-body:Assistant,sans-serif;
+ --hm-display:'Secular One',sans-serif;--hm-body:Assistant,sans-serif;
  --hm-radius:3px;--hm-hair:1px;--hm-focus:#A9821B;
  --bg:var(--hm-paper);--surface:var(--hm-paper);--ink:var(--hm-ink);--dim:var(--hm-ink2);
  --line:var(--hm-rule);--gold:var(--hm-gold-bright);
@@ -198,23 +198,23 @@ body{font-family:var(--hm-body);background:var(--hm-paper);color:var(--hm-ink);f
 button,input{font-family:var(--hm-body)}
 button{border-radius:var(--hm-radius);box-shadow:none}
 button:active{transform:translateY(1px)}
-h1,h2,h3{font-family:var(--hm-display);font-weight:900;color:var(--hm-ink);overflow-wrap:break-word;min-width:0;text-align:start}
+h1,h2,h3{font-family:var(--hm-display);font-weight:400;letter-spacing:0;color:var(--hm-ink);overflow-wrap:break-word;min-width:0;text-align:start}
 .hint,.meta{color:var(--hm-ink2)}
 .hint{text-align:start}
 .center{text-align:start}
 
 /* chrome: sefer header, double rule, start-aligned */
 header{background:var(--hm-paper);border-bottom:3px double var(--hm-ink);padding:14px 16px 10px;text-align:start;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-header .t{font-family:var(--hm-display);font-weight:900;font-size:1.35rem;letter-spacing:0}
-header .meta{font-family:var(--hm-display);font-weight:700;font-size:.95rem;color:var(--hm-gold);white-space:nowrap}
+header .t{font-family:var(--hm-display);font-weight:400;font-size:1.22rem;letter-spacing:0;line-height:1.2}
+header .meta{font-family:var(--hm-display);font-weight:400;font-size:.9rem;letter-spacing:0;color:var(--hm-gold);white-space:nowrap}
 .wrap{max-width:680px;padding:6px 16px 104px}
 
 /* sections on the page, not card soup */
 .card{background:transparent;border:0;border-bottom:var(--hm-hair) solid var(--hm-rule);border-radius:0;box-shadow:none;padding:18px 0;margin-bottom:0}
 #page-profile .card{padding:16px 0;margin-bottom:0;border-radius:0}
-#page-profile h2{font-size:1.5rem}
+#page-profile h2{font-size:1.38rem;line-height:1.25}
 #page-profile h3,.card h3{font-size:1.15rem;margin:0 0 8px}
-#greeting{font-size:2rem!important;line-height:1.15;text-align:start!important;margin:0 0 4px!important}
+#greeting{font-size:1.85rem!important;line-height:1.2;letter-spacing:0;text-align:start!important;margin:0 0 4px!important}
 #counts{text-align:start;font-size:.95rem}
 
 /* progress: the number is the signature on profile */
@@ -223,7 +223,7 @@ header .meta{font-family:var(--hm-display);font-weight:700;font-size:.95rem;colo
 .main-pie .ring-track{stroke:var(--hm-rule)}
 .main-pie .ring-fill{stroke:var(--hm-gold)}
 html.dark .main-pie .ring-fill{stroke:var(--hm-gold)}
-.main-pie>span{font-size:2.5rem;color:var(--hm-ink)}
+.main-pie>span{font-size:2.25rem;letter-spacing:0;color:var(--hm-ink)}
 .pie .ring-fill{stroke:var(--hm-gold)}
 .pie .ring-track{stroke:var(--hm-rule)}
 .pie>span{color:var(--hm-ink)}
@@ -252,7 +252,7 @@ input::placeholder{color:var(--hm-ink2)}
 /* currently learning: contents lines */
 .cur-row{border:0;border-bottom:1px dotted var(--hm-ink2);border-radius:0;padding:10px 0;margin-top:0}
 .cur-row:active{transform:none}
-.cur-title{font-family:var(--hm-display);font-weight:700;font-size:1.05rem}
+.cur-title{font-family:var(--hm-display);font-weight:400;font-size:1rem;letter-spacing:0}
 .pick-item{border:0;border-bottom:1px solid var(--hm-rule);border-radius:0;background:transparent;padding:10px 2px}
 .pick-item.on{background:var(--hm-paper2);border-bottom-color:var(--hm-gold)}
 .pick-check{border-radius:var(--hm-radius);border-color:var(--hm-gold);color:var(--hm-ink)}
@@ -261,8 +261,8 @@ input::placeholder{color:var(--hm-ink2)}
 /* board: contents rows + square checklist tiles */
 .vol{border-bottom:1px solid var(--hm-rule);padding:14px 0}
 .vol.card{border-bottom:1px solid var(--hm-rule)}
-.vol h3{font-size:1.2rem}
-.items h4{font-family:var(--hm-display);font-weight:700;font-size:1rem;color:var(--hm-gold);margin:14px 0 2px}
+.vol h3{font-size:1.12rem;line-height:1.3}
+.items h4{font-family:var(--hm-display);font-weight:400;font-size:.98rem;letter-spacing:0;color:var(--hm-gold);margin:14px 0 2px}
 .vol.open .items{gap:6px}
 .item{border:1px solid var(--hm-ink2);border-radius:var(--hm-radius);background:transparent}
 .item span{font-size:.82rem}
@@ -279,7 +279,7 @@ html.dark .item.done{color:#171310}
 
 /* overview: shelf is the signature, cells are an index */
 .shelf-wrap{background:var(--hm-leather);border-radius:var(--hm-radius);box-shadow:none;padding:20px 6px 12px;margin:14px 0 4px}
-.shelf-title{color:#E9D9A8;text-align:start;padding:0 14px;font-size:1.15rem}
+.shelf-title{color:#E9D9A8;text-align:start;padding:0 14px;font-size:1.08rem;font-weight:400;letter-spacing:0}
 .shelf-board{background:#4A3016;border-radius:0;box-shadow:none}
 .grid{gap:0}
 .cell{background:transparent;color:var(--hm-ink);border-bottom:1px solid var(--hm-rule);border-radius:0;padding:12px 6px}
@@ -294,7 +294,7 @@ html.dark .item.done{color:#171310}
 
 /* auth: first screen, one action */
 .auth{max-width:440px;margin:8vh auto 0}
-#authGate h2{font-size:2.4rem!important;line-height:1.15;text-align:start!important}
+#authGate h2{font-size:2.15rem!important;line-height:1.2;letter-spacing:0;text-align:start!important}
 #authGate .hint{text-align:start}
 #googleBtn{background:transparent}
 
